@@ -1,0 +1,6 @@
+{
+  "commandLineOptions": {
+    "coverage": true,
+    "coverage-settings": "code-coverage.settings.xml"
+  }
+}
