@@ -18,11 +18,11 @@ public class SystemController : ControllerBase
 	[ProducesResponseType(typeof(ApiStatusDto), StatusCodes.Status200OK, Description = "Indicates the API is healthy and operational")]
 	public IActionResult GetStatus()
 	{
-		var healthStatus = new ApiStatusDto()
+		var healthStatus = new ApiStatusDto
 		{
 			Status = "Healthy",
 			Timestamp = DateTime.UtcNow,
-			Version = typeof(Program).Assembly.GetName().Version?.ToString() ?? "Unknown"
+			Version = typeof(Program).Assembly.GetName().Version!.ToString()!
 		};
 
 		return Ok(healthStatus);

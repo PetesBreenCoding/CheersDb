@@ -1,3 +1,4 @@
+Clear-Host
 Push-Location $env:GitRoot\CheersDb
 
 dotnet test --configuration Release --coverage-settings .\tests\code-coverage.settings.xml --results-directory .\TestResults --coverage --coverage-output coverage.cobertura.xml --coverage-output-format cobertura
