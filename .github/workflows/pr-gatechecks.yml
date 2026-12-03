@@ -52,8 +52,8 @@ jobs:
       - name: 🚦 Code Coverage Gatecheck
         shell: pwsh
         run: |
-          $branchThreshold = 0.70
-          $lineThreshold = 0.70
+          $branchThreshold = 0.80
+          $lineThreshold = 0.80
 
           $branchThresholdStr = $branchThreshold.ToString('P2')
           $lineThresholdStr = $lineThreshold.ToString('P2')
