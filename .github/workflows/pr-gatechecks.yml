@@ -30,8 +30,14 @@ jobs:
         run: dotnet build --no-restore --configuration Release
 
       - name: 🧪 Run Unit Tests
-        run: dotnet test --no-build --configuration Release --results-directory TestResults --coverage --coverage-output coverage.cobertura.xml --coverage-output-format cobertura
-     
+        run: |
+          dotnet test --no-build --configuration Release \
+            --results-directory TestResults \
+            --coverage \
+            --coverage-settings ./tests/code-coverage.settings.xml \
+            --coverage-output coverage.cobertura.xml \
+            --coverage-output-format cobertura
+
       - name: 📋 Unit Test Coverage Report
         shell: pwsh
         run: |
@@ -46,8 +52,8 @@ jobs:
       - name: 🚦 Code Coverage Gatecheck
         shell: pwsh
         run: |
-          $branchThreshold = 0.35
-          $lineThreshold = 0.65
+          $branchThreshold = 0.80
+          $lineThreshold = 0.80
 
           $branchThresholdStr = $branchThreshold.ToString('P2')
           $lineThresholdStr = $lineThreshold.ToString('P2')

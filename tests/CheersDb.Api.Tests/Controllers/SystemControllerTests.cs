@@ -22,6 +22,6 @@ public class SystemControllerTests
 		status.Status.Should().Be("Healthy");
 		status.Timestamp.Kind.Should().Be(DateTimeKind.Utc);
 		status.Timestamp.Should().BeOnOrAfter(requestStartedAt).And.BeOnOrBefore(DateTime.UtcNow);
-		status.Version.Should().Be(typeof(SystemController).Assembly.GetName().Version?.ToString() ?? "Unknown");
+		status.Version.Should().Be(typeof(SystemController).Assembly.GetName().Version!.ToString()!);
 	}
 }
