@@ -30,11 +30,14 @@ jobs:
         run: dotnet build --no-restore --configuration Release
 
       - name: 🧪 Run Unit Tests
-        run: | 
-          dotnet test --no-build --configuration Release --results-directory TestResults `
-                      --coverage --coverage-settings .\tests\code-coverage.settings.xml `
-                      --coverage-output coverage.cobertura.xml --coverage-output-format cobertura `
-     
+        run: |
+          dotnet test --no-build --configuration Release \
+            --results-directory TestResults \
+            --coverage \
+            --coverage-settings ./tests/code-coverage.settings.xml \
+            --coverage-output coverage.cobertura.xml \
+            --coverage-output-format cobertura
+
       - name: 📋 Unit Test Coverage Report
         shell: pwsh
         run: |
